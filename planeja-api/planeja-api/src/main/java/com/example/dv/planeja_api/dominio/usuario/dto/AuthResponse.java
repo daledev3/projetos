@@ -1,0 +1,9 @@
+package com.example.dv.planeja_api.dominio.usuario.dto;
+
+public record AuthResponse(
+        String token,
+        String tipo,
+        long expiraEm,
+        String nome
+) {
+}
