@@ -1,0 +1,55 @@
+<app-header titulo="Cadastro de cartões"></app-header>
+
+<main class="content">
+    <div class="card">
+        <h2> {{ idCartaoEdicao ? 'Edição de cartao' : 'Novo cartão'}}</h2>
+        <form class="form" [formGroup]="form" (ngSubmit)="handleSubmit()">
+            <div class="form-group">
+                <label for="nome">Nome do cartão</label>
+                <input formControlName="nome" type="text" id="nome" name="nome" placeholder="ex: meu cartao"/>
+                @if (form.controls.nome.hasError('required') && form.controls.nome.touched) {
+                    <span class="form-hint form-hint-error">
+                        O nome do cartão é obrigatório
+                    </span>
+                }
+
+                 @if (form.controls.nome.hasError('required') && form.controls.nome.touched) {
+                    <span class="form-hint form-hint-error">
+                        {{ form.get('nome')?.errors?.['apiError'] }}
+                    </span>
+                }
+            </div>
+
+            <div class="form-group">
+                <label for="bandeira">Bandeira</label>
+                <select formControlName="bandeiraCartao">
+                    <option>Selecione</option>
+                    <option value="VISA">Visa</option>
+                    <option value="MASTERCARD">Mastercard</option>
+                    <option value="AMERICAN_EXPRESS">American express</option>
+                    <option value="DINERS">Diners</option>
+                    <option value="ELO">Elo</option>
+                </select>
+
+                @if (form.controls.bandeiraCartao.hasError('required') && form.controls.bandeiraCartao.touched) {
+                    <span class="form-hint form-hint-error">
+                        O nome da bandeira é obrigatório
+                    </span>
+                }
+
+                 @if (form.controls.bandeiraCartao.hasError('required') && form.controls.bandeiraCartao.touched) {
+                    <span class="form-hint form-hint-error">
+                        {{ form.get('bandeiraCartao')?.errors?.['apiError'] }}
+                    </span>
+                }
+            </div>
+
+            <div class="form-actions">
+                <button type="submit" class="btn-primary">
+                {{ idCartaoEdicao ? 'Atualizar': 'Salvar'}}
+                </button>
+                <button type="button" class="btn-secondary" [routerLink]= "['/paginas/listagem-cartoes']">Cancelar</button>
+            </div>
+        </form>
+    </div>
+</main>

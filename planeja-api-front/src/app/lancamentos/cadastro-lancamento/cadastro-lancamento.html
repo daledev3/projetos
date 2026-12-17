@@ -1,0 +1,126 @@
+<app-header titulo="Cadastro de lancamentos"></app-header>
+
+<main class="content">
+    <div class="card">
+        <h2>Novo lançamento</h2>
+        <form [formGroup]="form" (ngSubmit)="handleSubmit()" class="form">
+            <div class="form-group">
+                <label for="tipo">Tipo: *</label>
+                <select id="tipo" formControlName="tipo" (change)="handleTypeChange()">
+                    <option value="">Selecione</option>
+                    <option value="RECEITA">Receita</option>
+                    <option value="DESPESA">Despesa</option>
+                </select>
+
+                @if(form.controls.tipo.hasError('required') && form.controls.tipo.touched) {
+                <span class="form-hint form-hint-error">O tipo é obrigatorio</span>
+                }
+
+                @if (form.controls.tipo.hasError('required') && form.controls.tipo.touched) {
+                    <span class="form-hint form-hint-error">
+                        {{ form.get('nome')?.errors?.['apiError'] }}
+                    </span>
+                }
+
+            </div>
+
+            <div class="form-group">
+                <label for="categoriaId">Categoria: *</label>
+                <select id="categoriaId" formControlName="categoriaId">
+                    <option value="">Selecione</option>
+                    @for (categoria of categoriasAtivas; track categoria.id) {
+                        <option [value]="categoria.id">{{categoria.nome}}</option>
+                    }
+                </select>
+
+                 @if(form.controls.categoriaId.hasError('required') && form.controls.categoriaId.touched) {
+                <span class="form-hint form-hint-error">A categoria é obrigatoria</span>
+                 }
+
+                 @if (form.controls.categoriaId.hasError('required') && form.controls.categoriaId.touched) {
+                    <span class="form-hint form-hint-error">
+                        {{ form.get('nome')?.errors?.['apiError'] }}
+                    </span>
+                }
+            </div>
+
+            <div class="form-group">
+            <label for="descricao">Descricao: *</label>
+            <input id="descricao" name="descricao" formControlName="descricao" type="text">
+                 
+                @if(form.controls.descricao.hasError('required') && form.controls.descricao.touched) {
+                <span class="form-hint form-hint-error">A descricao é obrigatoria</span>
+                }
+
+                @if (form.controls.descricao.hasError('required') && form.controls.descricao.touched) {
+                    <span class="form-hint form-hint-error">
+                        {{ form.get('nome')?.errors?.['apiError'] }}
+                    </span>
+                }
+                </div>
+
+            <div class="form-group">
+                <label for="data">Data: *</label>
+                <input id="data" name="data" formControlName="data" type="date">
+                 
+                @if(form.controls.data.hasError('required') && form.controls.data.touched) {
+                <span class="form-hint form-hint-error">A data é obrigatoria</span>
+                }
+
+                @if (form.controls.data.hasError('required') && form.controls.data.touched) {
+                    <span class="form-hint form-hint-error">
+                        {{ form.get('nome')?.errors?.['apiError'] }}
+                    </span>
+                }
+
+
+
+            </div>
+
+             <div class="form-group">
+                <label for="valor">Valor: *</label>
+                <input id="valor" name="valor" formControlName="valor" type="text" mask="separator.2" thousandSeparator="." decimalMarker=",">
+                
+                 @if(form.controls.valor.hasError('required') && form.controls.valor.touched) {
+                <span class="form-hint form-hint-error">O valor é obrigatorio</span>
+                 }
+
+                 @if(form.controls.valor.hasError('min') && form.controls.valor.touched) {
+                <span class="form-hint form-hint-error">Valor deve ser maior ou igual a 1</span>
+                 }
+
+                   @if (form.controls.valor.hasError('required') && form.controls.valor.touched) {
+                    <span class="form-hint form-hint-error">
+                        {{ form.get('nome')?.errors?.['apiError'] }}
+                    </span>
+                }
+
+            </div>
+
+            @if(isDespesa()) {
+            <div class="form-group">
+                <label for="cartaoId">Cartao: *</label>
+                <select id="cartaoId" formControlName="cartaoId">
+                    <option value="">Selecione</option>
+                    @for (cartao of cartoesAtivos; track cartao.id) {
+                        <option [value]="cartao.id">{{cartao.nome}}</option>
+                    }
+                </select>
+
+                @if (form.controls.valor.hasError('required') && form.controls.valor.touched) {
+                    <span class="form-hint form-hint-error">
+                        {{ form.get('nome')?.errors?.['apiError'] }}
+                    </span>
+                }
+
+            </div>
+        }
+
+            <div class="form-actions">
+                <button type="submit" class="btn-primary">Salvar</button>
+                <button type="button" class="btn-secondary" [routerLink]="['/paginas/listagem-lancamentos']">Cancelar</button>
+            </div>
+
+        </form>
+    </div>
+</main>
